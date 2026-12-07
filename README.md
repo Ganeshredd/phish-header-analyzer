@@ -6,7 +6,7 @@
 
 Paste raw email headers and get a plain-English verdict covering SPF, DKIM and DMARC,<br>lookalike domains, Reply-To tricks and the full delivery route.
 
-[**Live demo →**](https://ganeshredd.github.io/phish-header-analyzer/) &nbsp;·&nbsp; [What it checks](#what-it-checks) &nbsp;·&nbsp; [CLI](#command-line) &nbsp;·&nbsp; [Finding headers](#where-to-find-the-raw-headers)
+[**Live dashboard →**](https://ganeshredd.github.io/phish-header-analyzer/) &nbsp;·&nbsp; [What it checks](#what-it-checks) &nbsp;·&nbsp; [CLI](#command-line) &nbsp;·&nbsp; [Finding headers](#where-to-find-the-raw-headers)
 
 ![tests](https://github.com/Ganeshredd/phish-header-analyzer/actions/workflows/ci.yml/badge.svg)
 ![python](https://img.shields.io/badge/python-3.10%2B-8b5cf6)
@@ -14,7 +14,7 @@ Paste raw email headers and get a plain-English verdict covering SPF, DKIM and D
 ![privacy](https://img.shields.io/badge/runs-100%25%20offline-0ea5e9)
 ![license](https://img.shields.io/badge/license-MIT-f97316)
 
-<img src="docs/screenshot.png" alt="Analysis of a credential-phishing sample: Likely phishing, 100/100, with SPF softfail, Microsoft lookalike domain and a Gmail Reply-To" width="860">
+<img src="docs/screenshot.png" alt="Dashboard for a credential-phishing sample: Likely phishing, 100/100, with SPF softfail, a Microsoft lookalike domain and a Gmail Reply-To" width="860">
 
 </div>
 
@@ -40,11 +40,23 @@ Each signal is weighted (high 30 · medium 15 · low 5) into a 0–100 risk scor
 
 ## Web app
 
-Open the **[live demo](https://ganeshredd.github.io/phish-header-analyzer/)**, then paste headers, open an `.eml` file, or try one of the three samples (credential phish, CEO fraud, legitimate newsletter).
+Open the **[live dashboard](https://ganeshredd.github.io/phish-header-analyzer/)**, then paste headers, open an `.eml` file, or try one of the three samples (credential phish, CEO fraud, legitimate newsletter).
+
+| Panel | What it shows |
+|---|---|
+| **Verdict** | A risk gauge (0–100), the verdict, and who the email claims to be |
+| **KPIs** | Authentication passes, red flags, relay count with transit time, and the origin IP |
+| **Authentication** | SPF, DKIM and DMARC tiles with the exact `header.*` and `smtp.*` values |
+| **Where the risk comes from** | Signal points split by area (authentication, identity, routing, content) and severity |
+| **Signals** | Every finding with a plain-English explanation, filterable by severity |
+| **Identity alignment** | From, display name, Reply-To, Return-Path, DKIM signer and Message-ID, each marked aligned or not |
+| **Indicators** | Public IPs, domains and addresses, each with a copy button |
+| **Delivery route** | A hop-by-hop timeline with a delay bar per hop. Backwards timestamps are shown in red. |
+| **Raw headers** | The original headers with the key fields highlighted |
 
 - **Nothing is sent anywhere.** There are no DNS lookups or API calls, and analysis happens in the page.
 - Add your company domain to catch lookalikes of it.
-- Copy the indicators, or download the analysis as a Markdown report for a ticket.
+- Light and dark themes are included. Download the analysis as a Markdown report for a ticket.
 
 ## Command line
 
@@ -92,7 +104,7 @@ phish-headers suspicious.eml --md report.md # for the ticket
 phishheaders/  analyzer.py (all checks) · cli.py
 tests/         pytest suite: samples, lookalike rules, helpers, CLI
 samples/       synthetic .eml headers using reserved example domains and documentation IP ranges
-index.html · app.js   the web app (a line-for-line port of analyzer.py), served by GitHub Pages
+index.html · app.js · dashboard.css   the web dashboard (a line-for-line port of analyzer.py), served by GitHub Pages
 ```
 
 CI runs the tests on Python 3.10 and 3.13 and runs the CLI against every sample. During development, the web app's verdicts and scores were checked against the Python version on every sample.

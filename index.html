@@ -4,163 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phish Header Analyzer · is this email spoofed?</title>
-<meta name="description" content="Paste raw email headers and get a plain-English verdict: SPF, DKIM and DMARC, lookalike domains, Reply-To tricks and the full delivery route. Runs entirely in your browser.">
-<meta name="theme-color" content="#fbf7f0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1d2b'/%3E%3Cpath d='M12 20h40v26H12z' fill='none' stroke='%23c9b8ff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%23c9b8ff' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='44' r='9' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<meta name="description" content="Paste raw email headers and get a plain-English verdict dashboard: SPF, DKIM and DMARC, lookalike domains, Reply-To tricks and the full delivery route. Runs entirely in your browser.">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1a22'/%3E%3Cpath d='M12 20h40v26H12z' fill='none' stroke='%239887ef' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M12 20l20 15 20-15' fill='none' stroke='%239887ef' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='44' r='9' fill='%23dc3c3d'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("ph-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#fbf7f0;--paper2:#f4eee3;--ink:#1f1d2b;--mute:#5d5a6e;--line:#e6dfd2;
-  --hi:#ff8fa3;--hid:#b4233f;--md:#ffc56b;--mdd:#9a5a00;--lo:#9fd3ff;--lod:#1f6aa8;--ok:#b6efd6;--okd:#138a5e;--lav:#c9b8ff;--lavd:#7c5ce0;
-  --sans:"Bricolage Grotesque",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
-html{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(rgba(31,29,43,.09) 1px,transparent 1px);background-size:22px 22px;z-index:0}
-.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
-a{color:var(--lavd)}
-:focus-visible{outline:3px solid var(--lavd);outline-offset:2px;border-radius:6px}
-.mono{font-family:var(--mono);font-size:13px;word-break:break-all}
-.small{font-size:12px;color:var(--mute);margin:6px 0 0}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;color:var(--ink);letter-spacing:-.02em}
-.brand i{position:relative;width:32px;height:32px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
-.brand i::before{content:"";width:16px;height:11px;border:2.5px solid var(--lav);border-radius:2px}
-.brand i::after{content:"";position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-radius:50%;background:var(--hi)}
-.top nav a{font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff}
-.hero{padding:34px 0 10px;text-align:center}
-.tag{display:inline-flex;gap:8px;align-items:center;font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mute);background:#fff;border:1px solid var(--line);padding:7px 12px;border-radius:99px}
-.tag b{width:8px;height:8px;border-radius:50%;background:var(--okd)}
-.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1;letter-spacing:-.04em;margin:16px auto 16px;font-weight:800;max-width:14ch;text-wrap:balance}
-.hero h1 em{font:400 1.05em/1 var(--serif);font-style:italic;color:var(--lavd)}
-.lede{font-size:19px;color:var(--mute);max-width:36em;margin:0 auto}
-.box{margin:30px auto 0;background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:18px;box-shadow:6px 6px 0 var(--lav)}
-textarea{width:100%;min-height:220px;resize:vertical;border:1.5px solid var(--line);border-radius:16px;padding:14px;font:13px/1.5 var(--mono);background:var(--paper);color:var(--ink)}
-textarea:focus{outline:none;border-color:var(--lavd)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.controls input[type=text]{font:14.5px var(--sans);padding:10px 14px;border-radius:99px;border:1.5px solid var(--line);flex:1 1 220px;max-width:340px}
-.btn{font:600 14.5px var(--sans);padding:10px 18px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:.2s;display:inline-flex;gap:8px;align-items:center}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--lavd);border-color:var(--lavd)}
-label.btn input{display:none}
-.samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:16px 0 0;color:var(--mute);font-size:14.5px}
-.samples button{font:600 13.5px var(--sans);padding:7px 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
-.samples button:hover{border-color:var(--ink)}
-.samples button i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-#hint{color:var(--hid);font-size:14px}
-.help{margin:14px 0 0;font-size:14px;color:var(--mute)}
-.help summary{cursor:pointer;font-weight:600;color:var(--ink)}
-.help ul{margin:8px 0 0;padding-left:20px}
-#out{padding:40px 0 30px;display:grid;gap:16px}
-.verdict{display:flex;gap:26px;align-items:center;padding:24px 28px;border-radius:26px;border:1.5px solid var(--ink)}
-.verdict.bad{background:var(--hi)}.verdict.meh{background:var(--md)}.verdict.ok{background:var(--ok)}
-.verdict h2{font-size:clamp(32px,4.5vw,50px);margin:2px 0 4px;letter-spacing:-.03em;line-height:1}
-.verdict p{margin:0;color:rgba(31,29,43,.8)}
-.kick{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;opacity:.7}
-.gauge{position:relative;flex:none;width:150px;text-align:center}
-.gauge svg{width:150px;display:block}
-.gauge path{fill:none;stroke-width:12;stroke-linecap:round}
-.gauge .track{stroke:rgba(255,255,255,.6)}.gauge .fill{stroke:var(--ink);transition:stroke-dasharray 1s cubic-bezier(.2,.8,.2,1)}
-.gauge b{position:absolute;left:0;right:0;top:34px;font-size:34px;line-height:1;letter-spacing:-.03em}
-.gauge span{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;opacity:.7}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px}
-.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px 22px}
-.card h3{margin:0 0 14px;font-size:20px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
-.card h3 small{font:500 11.5px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
-.auths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.auth{border-radius:16px;padding:14px;text-align:center;border:1.5px solid rgba(31,29,43,.1)}
-.auth b{display:block;font:600 13px var(--mono);letter-spacing:.08em}
-.auth span{font-size:20px;font-weight:800;text-transform:capitalize}
-.auth.ok{background:var(--ok)}.auth.bad{background:var(--hi)}.auth.meh{background:var(--paper2)}
-table.id{width:100%;border-collapse:collapse}
-table.id th{text-align:left;font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:7px 10px 7px 0;white-space:nowrap;vertical-align:top}
-table.id td{padding:7px 0;border-bottom:1px solid #f1ece2}
-.flag{display:inline-block;font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--hi);color:var(--hid);padding:2px 7px;border-radius:6px}
-.findings{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.findings li{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--paper)}
-.findings li p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.sev{flex:none;width:72px;text-align:center;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:5px 0;border-radius:8px;margin-top:2px}
-li.high .sev{background:var(--hi)}li.medium .sev{background:var(--md)}li.low .sev{background:var(--lo)}li.info .sev{background:var(--ok)}
-.route{list-style:none;margin:0;padding:0;position:relative}
-.route li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0 14px}
-.route li::before{content:"";position:absolute;left:10px;top:24px;bottom:-6px;width:2px;background:var(--line)}
-.route li:last-child::before{display:none}
-.route .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-top:2px;z-index:1}
-.route li:first-child .dot{background:var(--lav)}.route li:last-child .dot{background:var(--ok)}
-.route li.back .dot{background:var(--hi)}.route li.back .delay{background:var(--hi);color:var(--hid)}
-.hop .hl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.hop b{word-break:break-all}
-.ip{font:600 11.5px var(--mono);padding:2px 8px;border-radius:6px;background:var(--paper2)}
-.ip.public{background:var(--lav)}.ip.private,.ip.loopback{background:var(--paper2);color:var(--mute)}
-.delay{font:600 12px var(--mono);padding:3px 8px;border-radius:7px;background:var(--paper2);white-space:nowrap;margin-top:2px}
-.iocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.iocs b{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mute)}
-.iocs p{margin:4px 0 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:46px 0 10px}
-.how div{border-radius:20px;padding:18px;border:1.5px solid rgba(31,29,43,.08)}
-.how div:nth-child(1){background:var(--lav)}.how div:nth-child(2){background:var(--ok)}.how div:nth-child(3){background:var(--md)}
-.how b{display:block;font-size:18px;margin-bottom:4px}.how p{margin:0;font-size:15px}
-footer{border-top:1.5px solid var(--line);margin-top:40px;padding:26px 0 40px;color:var(--mute);font-size:14.5px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-footer a{color:var(--ink);font-weight:600}
-@media(max-width:820px){.grid,.how,.iocs{grid-template-columns:minmax(0,1fr)}.verdict{flex-direction:column;text-align:center}}
-@media(max-width:480px){.auths{gap:6px}.auth span{font-size:16px}.sev{width:60px}.findings li{gap:10px}}
-.card,.findings p,.verdict p{overflow-wrap:anywhere}
-.delay:empty{display:none}
-.top nav a{white-space:nowrap}
-@media(max-width:480px){.brand{font-size:17px}.tag{font-size:10.5px;letter-spacing:.08em}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="./"><i></i>phish-header-analyzer</a>
-  <nav><a href="https://github.com/Ganeshredd/phish-header-analyzer">GitHub ↗</a></nav>
-</header>
+<div class="app">
 
-<section class="hero">
-  <span class="tag"><b></b>100% in your browser · nothing is sent anywhere</span>
-  <h1>Is this email <em>really</em> from who it says?</h1>
-  <p class="lede">Paste the raw headers of a suspicious email. You'll get a plain-English verdict covering SPF, DKIM and DMARC, lookalike domains, Reply-To tricks and the full delivery route.</p>
+<aside class="side" aria-label="Sidebar">
+  <a class="brand" href="./"><i aria-hidden="true"></i><span>phish-header-analyzer</span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#verdict" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Verdict</a>
+    <a href="#signals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Signals</a>
+    <a href="#identity"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Identity</a>
+    <a href="#route"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h6a4 4 0 0 1 0 8h-2a4 4 0 0 0 0 8h6"/></svg>Delivery route</a>
+    <a href="#iocs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Indicators</a>
+  </nav>
 
-  <div class="box" style="text-align:left">
-    <textarea id="raw" spellcheck="false" aria-label="Raw email headers" placeholder="Received: from …&#10;Authentication-Results: …&#10;From: …&#10;Subject: …&#10;&#10;(Paste the full original headers, or a whole .eml file)"></textarea>
-    <div class="controls">
-      <button class="btn dark" id="run">Analyze headers →</button>
-      <label class="btn">Open .eml<input type="file" id="file" accept=".eml,.txt,message/rfc822,text/plain"></label>
-      <input type="text" id="org" placeholder="Your domain (optional), e.g. contoso.com" aria-label="Your organisation's domain, to catch lookalikes of it">
-      <span id="hint" role="status"></span>
+  <div class="panel">
+    <h2 class="label">Analyze</h2>
+    <button type="button" class="btn primary full" id="newBtn">Paste new headers</button>
+    <label class="mini-drop"><input type="file" id="file2" accept=".eml,.txt,message/rfc822,text/plain" aria-label="Open an .eml file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Open .eml file</span></label>
+    <label class="field"><span>Your domain (optional)</span><input type="text" id="org2" placeholder="contoso.com" autocomplete="off"></label>
+  </div>
+
+  <div class="panel">
+    <h2 class="label">Samples</h2>
+    <button type="button" class="sample" data-sample="phish_credential.eml"><i class="pdot p1"></i><span><b>Credential phish</b><small>Microsoft lookalike</small></span></button>
+    <button type="button" class="sample" data-sample="bec_lookalike.eml" data-org="contoso.example"><i class="pdot p2"></i><span><b>CEO fraud (BEC)</b><small>DMARC passes, still fake</small></span></button>
+    <button type="button" class="sample" data-sample="legit_newsletter.eml"><i class="pdot ok"></i><span><b>Legit newsletter</b><small>Fully authenticated</small></span></button>
+  </div>
+
+  <div class="side-foot">
+    <span class="privacy"><i class="led ok"></i>Runs 100% in your browser</span>
+    <a href="https://github.com/Ganeshredd/phish-header-analyzer">Source on GitHub</a>
+    <span>Built by <a href="https://ganeshredd.github.io/ganesh_portfolio/">Ganesh Reddy</a></span>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div>
+      <p class="crumb">Email security</p>
+      <h1 id="title">Header analysis</h1>
+      <p class="sub" id="status" role="status" aria-live="polite">Is this email really from who it says?</p>
     </div>
-    <details class="help"><summary>Where do I find the raw headers?</summary>
-      <ul>
-        <li><b>Gmail:</b> open the email → ⋮ → <i>Show original</i> → copy everything.</li>
-        <li><b>Outlook (web):</b> open the email → ⋯ → <i>View</i> → <i>View message source</i>.</li>
-        <li><b>Outlook (desktop):</b> File → <i>Properties</i> → copy the <i>Internet headers</i> box.</li>
-        <li><b>Apple Mail:</b> View → Message → <i>All Headers</i>, or drag the message to the desktop and open the .eml here.</li>
-      </ul>
-    </details>
-  </div>
-  <div class="samples">Try a sample:
-    <button data-sample="phish_credential.eml"><i style="background:var(--hi)"></i>Credential phish</button>
-    <button data-sample="bec_lookalike.eml" data-org="contoso.example"><i style="background:var(--md)"></i>CEO fraud (BEC)</button>
-    <button data-sample="legit_newsletter.eml"><i style="background:var(--okd)"></i>Legit newsletter</button>
-  </div>
-</section>
+    <div class="tools">
+      <div class="exports" id="exports" hidden>
+        <button class="btn" id="newTop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button>
+        <button class="btn" id="copyIoc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy IOCs</button>
+        <button class="btn" id="dlMd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Report</button>
+      </div>
+      <button class="icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    </div>
+  </header>
 
-<div id="out" hidden aria-live="polite"></div>
+  <!-- input -->
+  <section id="input" class="hero input">
+    <div class="hero-copy">
+      <span class="pill"><i></i>SPF · DKIM · DMARC · lookalikes · route</span>
+      <h2>Is this email <em>really</em> from who it says?</h2>
+      <p>Paste the raw headers of a suspicious email. You'll get a verdict dashboard covering authentication, identity tricks, the delivery route and indicators to block. Nothing is sent anywhere.</p>
+      <details class="help"><summary>Where do I find the raw headers?</summary>
+        <ul>
+          <li><b>Gmail:</b> ⋮ → <i>Show original</i> → copy everything</li>
+          <li><b>Outlook (web):</b> ⋯ → <i>View</i> → <i>View message source</i></li>
+          <li><b>Outlook (desktop):</b> File → <i>Properties</i> → <i>Internet headers</i></li>
+          <li><b>Apple Mail:</b> View → Message → <i>All Headers</i></li>
+        </ul>
+      </details>
+    </div>
+    <div class="paste">
+      <textarea id="raw" spellcheck="false" aria-label="Raw email headers" placeholder="Received: from …&#10;Authentication-Results: …&#10;From: …&#10;Reply-To: …&#10;Subject: …&#10;&#10;Paste the full original headers, or open an .eml file"></textarea>
+      <div class="paste-bar">
+        <input type="text" id="org" placeholder="Your domain (optional), e.g. contoso.com" aria-label="Your organisation's domain, to catch lookalikes of it" autocomplete="off">
+        <label class="btn"><input type="file" id="file" accept=".eml,.txt,message/rfc822,text/plain" hidden>Open .eml</label>
+        <button class="btn primary" id="run">Analyze →</button>
+      </div>
+      <p class="hint" id="hint" role="status"></p>
+      <div class="sample-row">Or try a sample:
+        <button type="button" data-sample="phish_credential.eml"><i class="pdot p1"></i>Credential phish</button>
+        <button type="button" data-sample="bec_lookalike.eml" data-org="contoso.example"><i class="pdot p2"></i>CEO fraud</button>
+        <button type="button" data-sample="legit_newsletter.eml"><i class="pdot ok"></i>Legit newsletter</button>
+      </div>
+    </div>
+  </section>
 
-<section class="how">
-  <div><b>Authentication</b><p>Reads the verdict your own mail server recorded for SPF, DKIM and DMARC, and checks whether DKIM actually vouches for the From domain.</p></div>
-  <div><b>Identity tricks</b><p>Reply-To redirects, brand names in the display name, lookalike domains (paypa1, rnicrosoft, punycode) and impostors of your own domain.</p></div>
-  <div><b>Delivery route</b><p>Rebuilds the hop-by-hop path, finds the public origin IP and flags timestamps that run backwards or stall.</p></div>
-</section>
+  <!-- results -->
+  <section id="out" hidden>
+    <div class="top-row" id="verdict">
+      <article class="card verdict" id="vcard"></article>
+      <div class="kpis k4" id="kpis"></div>
+    </div>
 
-<footer>
-  <span>Built by <a href="https://ganeshredd.github.io/ganesh_portfolio/">Ganesh Reddy</a> · same checks as the Python CLI in the repo · samples are synthetic</span>
-  <span><a href="https://github.com/Ganeshredd/phish-header-analyzer">Source</a></span>
-</footer>
+    <div class="grid g2">
+      <article class="card"><header><h3>Authentication</h3><p id="authSrc"></p></header><div id="auth"></div></article>
+      <article class="card"><header><h3>Where the risk comes from</h3><p>Points by area. High 30 · medium 15 · low 5.</p></header><div class="legend"><span><i class="pdot p1"></i>High</span><span><i class="pdot p2"></i>Medium</span><span><i class="pdot p3"></i>Low</span></div><div id="breakdown"></div></article>
+    </div>
+
+    <article class="card" id="signals"><header class="row-head"><div><h3>Signals</h3><p id="sigCount"></p></div><div class="seg" id="sevChips" role="group" aria-label="Filter signals"></div></header><ul class="findings" id="findings"></ul></article>
+
+    <div class="grid g2w">
+      <article class="card" id="identity"><header><h3>Identity alignment</h3><p>Does every identity in the headers point back to the From domain?</p></header><div id="ident"></div></article>
+      <article class="card" id="iocs"><header><h3>Indicators</h3><p>For blocklists, tickets and threat hunting</p></header><div id="iocList"></div></article>
+    </div>
+
+    <article class="card" id="route"><header><h3>Delivery route</h3><p id="routeSub"></p></header><div id="routeView"></div></article>
+
+    <article class="card"><details class="rawview"><summary><h3>Raw headers</h3><span>Key fields highlighted</span></summary><pre id="rawView"></pre></details></article>
+  </section>
+
+  <section class="card method">
+    <header><h3>What it checks</h3><p>The same checks run in the Python CLI in the repo. The samples are synthetic and use reserved example domains.</p></header>
+    <div class="bands">
+      <div><b>Authentication</b><p>The SPF, DKIM and DMARC verdict your own mail server recorded, plus whether DKIM vouches for the From domain.</p></div>
+      <div><b>Identity tricks</b><p>Reply-To redirects, brand names in the display name, and lookalike domains (paypa1, rnicrosoft, punycode or your own domain).</p></div>
+      <div><b>Delivery route</b><p>The hop-by-hop path, the public origin IP, and timestamps that run backwards or stall.</p></div>
+      <div><b>Content hints</b><p>Pressure language in the subject, and bulk-mail scripts common in phishing kits.</p></div>
+    </div>
+  </section>
+</main>
 </div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>

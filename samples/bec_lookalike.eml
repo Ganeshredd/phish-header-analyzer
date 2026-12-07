@@ -1,0 +1,20 @@
+Received: from mail.contoso.example (mail.contoso.example [192.0.2.25])
+        by exch01.contoso.example with ESMTPS id 15.2.1544.4;
+        Thu, 3 Dec 2026 10:07:31 -0500
+Received: from smtp.mailhost.example (smtp.mailhost.example [198.51.100.140])
+        by mail.contoso.example (Postfix) with ESMTPS id 4R8kq9
+        for <ap@contoso.example>; Thu, 3 Dec 2026 10:07:30 -0500 (EST)
+Authentication-Results: mail.contoso.example;
+       spf=pass smtp.mailfrom=dana.whitfield@contoso-corp.example;
+       dkim=pass header.d=contoso-corp.example header.s=s1;
+       dmarc=pass header.from=contoso-corp.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=contoso-corp.example; s=s1; h=from:to:subject:date; b=dGVzdA...
+Return-Path: <dana.whitfield@contoso-corp.example>
+From: Dana Whitfield <dana.whitfield@contoso-corp.example>
+Reply-To: dana.whitfield.ceo@outlook.com
+To: Accounts Payable <ap@contoso.example>
+Subject: Quick favor - wire needed before 3pm
+Date: Thu, 3 Dec 2026 15:07:28 +0000
+Message-ID: <CAF8x2Lq7@contoso-corp.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8

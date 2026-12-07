@@ -1,0 +1,26 @@
+Delivered-To: jordan.lee@example.org
+Received: by 2002:a05:6a10:9e4c:0:0:0:0 with SMTP id k12csp4419201pxb;
+        Tue, 1 Dec 2026 08:14:09 -0800 (PST)
+Received: from mta-17.email.northwind-outfitters.example (mta-17.email.northwind-outfitters.example. [198.51.100.24])
+        by mx.example.org with ESMTPS id s9-20020a05620a0b0900b0077e1b2e4a3fsi1182334qkh.410.2026.12.01.08.14.08
+        for <jordan.lee@example.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:14:08 -0800 (PST)
+Received: from app-04.internal.northwind-outfitters.example (app-04.internal [10.12.4.4])
+        by mta-17.email.northwind-outfitters.example (Postfix) with ESMTP id 4Pq7Wd1x9Zz2
+        for <jordan.lee@example.org>; Tue, 01 Dec 2026 16:14:06 +0000 (UTC)
+Authentication-Results: mx.example.org;
+       dkim=pass header.i=@northwind-outfitters.example header.s=nw2026 header.b=Qm9vK1aZ;
+       spf=pass (example.org: domain of bounce-8812@bounces.northwind-outfitters.example designates 198.51.100.24 as permitted sender) smtp.mailfrom=bounce-8812@bounces.northwind-outfitters.example;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=northwind-outfitters.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=northwind-outfitters.example; s=nw2026;
+        h=from:to:subject:date:message-id:list-unsubscribe; bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=; b=Qm9vK1aZ...
+Return-Path: <bounce-8812@bounces.northwind-outfitters.example>
+From: Northwind Outfitters <news@email.northwind-outfitters.example>
+To: jordan.lee@example.org
+Subject: Your December picks are here
+Date: Tue, 01 Dec 2026 16:14:05 +0000
+Message-ID: <20261201161405.4Pq7Wd1x9Zz2@email.northwind-outfitters.example>
+List-Unsubscribe: <https://email.northwind-outfitters.example/u/8812>
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8

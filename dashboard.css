@@ -288,7 +288,7 @@ textarea{width:100%;min-height:260px;resize:vertical;border:1px solid var(--line
 #out{display:grid;gap:18px}
 .top-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;scroll-margin-top:16px}
 .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.kpi b.sm{font-size:22px;font-family:var(--mono);letter-spacing:0;word-break:break-all}
+.kpi b.sm{font-size:clamp(15px,1.45vw,22px);font-family:var(--mono);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;position:relative;overflow:hidden}
 .verdict::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9}
 .verdict.bad::before{background:linear-gradient(135deg,var(--p1-soft),transparent 65%)}
@@ -393,5 +393,5 @@ textarea{width:100%;min-height:260px;resize:vertical;border:1px solid var(--line
   .idrow{grid-template-columns:minmax(0,1fr) auto}.idrow .k{grid-column:1/-1}
   .hop,.route-head{grid-template-columns:28px minmax(0,1fr)}.hop .dl{grid-column:2}.route-head span:last-child{display:none}
   .bdrow{grid-template-columns:96px minmax(0,1fr) 36px}
-  .kpi b.sm{font-size:16px}
+  .kpi b.sm{font-size:15px}
 }

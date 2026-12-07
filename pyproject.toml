@@ -9,7 +9,7 @@ description = "Explain whether an email's headers look spoofed or phishy: SPF/DK
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Venkataganesh Reddy Annapureddy"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 
 [project.optional-dependencies]

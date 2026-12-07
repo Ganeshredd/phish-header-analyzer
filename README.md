@@ -9,7 +9,7 @@ Paste raw email headers and get a plain-English verdict covering SPF, DKIM and D
 [**Live demo →**](https://ganeshredd.github.io/phish-header-analyzer/) &nbsp;·&nbsp; [What it checks](#what-it-checks) &nbsp;·&nbsp; [CLI](#command-line) &nbsp;·&nbsp; [Finding headers](#where-to-find-the-raw-headers)
 
 ![tests](https://github.com/Ganeshredd/phish-header-analyzer/actions/workflows/ci.yml/badge.svg)
-![python](https://img.shields.io/badge/python-3.9%2B-8b5cf6)
+![python](https://img.shields.io/badge/python-3.10%2B-8b5cf6)
 ![deps](https://img.shields.io/badge/dependencies-none-10b981)
 ![privacy](https://img.shields.io/badge/runs-100%25%20offline-0ea5e9)
 ![license](https://img.shields.io/badge/license-MIT-f97316)
@@ -95,7 +95,7 @@ samples/       synthetic .eml headers using reserved example domains and documen
 index.html · app.js   the web app (a line-for-line port of analyzer.py), served by GitHub Pages
 ```
 
-CI runs the tests on Python 3.9 and 3.12 and runs the CLI against every sample. During development, the web app's verdicts and scores were checked against the Python version on every sample.
+CI runs the tests on Python 3.10 and 3.13 and runs the CLI against every sample. During development, the web app's verdicts and scores were checked against the Python version on every sample.
 
 ## Limitations
 

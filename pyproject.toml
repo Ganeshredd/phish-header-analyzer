@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phish-header-analyzer"
+version = "1.0.0"
+description = "Explain whether an email's headers look spoofed or phishy: SPF/DKIM/DMARC, lookalike domains, Reply-To tricks and the delivery route."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Venkataganesh Reddy Annapureddy"}]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+phish-headers = "phishheaders.cli:main"
+
+[tool.setuptools]
+packages = ["phishheaders"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

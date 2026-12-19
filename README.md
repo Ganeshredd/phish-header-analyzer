@@ -115,6 +115,12 @@ CI runs the tests on Python 3.10 and 3.13 and runs the CLI against every sample.
 - It does no live DNS or reputation lookups, by design, so it can run offline and private. Indicators are listed so you can check them in your own tools.
 - The brand list is short and US-focused, and lookalike detection uses heuristics. Treat the verdict as triage, not proof.
 
+## Feedback and related tools
+
+Found an issue or have an improvement idea? Open a [GitHub issue](https://github.com/Ganeshredd/phish-header-analyzer/issues). If this tool is useful, a star helps other practitioners discover it.
+
+Related: [vuln-triage](https://github.com/Ganeshredd/vuln-triage) — exploit-aware vulnerability prioritization.
+
 ## License
 
-MIT © Venkataganesh Reddy Annapureddy · [Portfolio](https://ganeshredd.github.io/ganesh_portfolio/) · [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/)
+MIT © Venkataganesh Reddy Annapureddy · [Portfolio](https://ganeshredd.github.io/) · [LinkedIn](https://www.linkedin.com/in/ganesh-reddy34/)
